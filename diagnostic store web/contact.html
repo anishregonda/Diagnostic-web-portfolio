@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – Veridia Diagnostics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="logo-icon">V</div>
+      <div><div class="logo-text-main">Veridia</div><div class="logo-text-sub">Diagnostics</div></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="set_appointment.html" class="nav-cta">Book Appointment</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html" class="active">Contact</a><a href="set_appointment.html" class="mobile-cta">Book Appointment</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="badge badge-gold fade-up">Get in Touch</span>
+    <h1 class="fade-up delay-1">Contact Us</h1>
+    <p class="fade-up delay-2">Have questions? Need to modify an appointment? We're here to help — every step of the way.</p>
+  </div>
+</section>
+
+<!-- CONTACT BODY -->
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- INFO COLUMN -->
+      <div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:32px" class="reveal">Clinic Information</h2>
+
+        <div class="info-card reveal">
+          <div class="info-card-icon">📍</div>
+          <div>
+            <div class="info-card-title">Location</div>
+            <div class="info-card-content">1220 Meridian Blvd, Suite 400<br>San Francisco, CA 94107</div>
+          </div>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-card-icon">📞</div>
+          <div>
+            <div class="info-card-title">Phone</div>
+            <div class="info-card-content">+1 (800) 837-4342<br><span style="font-size:12px">Mon–Sat during business hours</span></div>
+          </div>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-card-icon">📧</div>
+          <div>
+            <div class="info-card-title">Email</div>
+            <div class="info-card-content">hello@veridiaDx.com<br><span style="font-size:12px">We reply within 24 business hours</span></div>
+          </div>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-card-icon">🕐</div>
+          <div>
+            <div class="info-card-title">Business Hours</div>
+            <div class="info-card-content">
+              Monday – Friday: 7:00 AM – 7:00 PM<br>
+              Saturday: 8:00 AM – 4:00 PM<br>
+              Sunday: Closed
+            </div>
+          </div>
+        </div>
+
+        <div class="emergency-card reveal">
+          <div class="icon">🚨</div>
+          <div class="title">Medical Emergency?</div>
+          <div class="desc">For life-threatening emergencies, call <strong style="color:white">911</strong> or go to the nearest emergency room immediately. Do not wait for a diagnostic appointment.</div>
+        </div>
+      </div>
+
+      <!-- FORM COLUMN -->
+      <div class="contact-form-card reveal">
+
+        <!-- Form view -->
+        <div id="contactFormWrap">
+          <h2>Send a Message</h2>
+          <p class="sub">We typically respond within 24 business hours.</p>
+
+          <div class="form-row">
+            <div>
+              <label class="form-label" for="cName">Full Name *</label>
+              <input class="form-input" id="cName" type="text" placeholder="Your name" autocomplete="name">
+              <div class="form-error" id="err-cName">Name is required.</div>
+            </div>
+            <div>
+              <label class="form-label" for="cEmail">Email *</label>
+              <input class="form-input" id="cEmail" type="email" placeholder="you@email.com" autocomplete="email">
+              <div class="form-error" id="err-cEmail">A valid email is required.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cSubject">Subject *</label>
+            <select class="form-input" id="cSubject" style="appearance:none;cursor:pointer;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230d2137' fill='none' stroke-width='2'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px">
+              <option value="">Select a subject...</option>
+              <option>General Enquiry</option>
+              <option>Appointment Modification</option>
+              <option>Test Results Query</option>
+              <option>Billing &amp; Insurance</option>
+              <option>Feedback &amp; Complaints</option>
+              <option>Corporate / Partnership</option>
+              <option>Other</option>
+            </select>
+            <div class="form-error" id="err-cSubject">Please select a subject.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cPhone">Phone Number <span style="font-weight:400;color:var(--gray-500)">(optional)</span></label>
+            <input class="form-input" id="cPhone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cMessage">Message *</label>
+            <textarea class="form-input" id="cMessage" rows="5" placeholder="Please describe your question or concern in detail..." style="resize:vertical"></textarea>
+            <div class="form-error" id="err-cMessage">Please write at least 20 characters.</div>
+          </div>
+
+          <!-- Enquiry type -->
+          <div class="form-group">
+            <label class="form-label">Preferred Response Method</label>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px">
+                <input type="radio" name="responseMethod" value="email" checked style="accent-color:var(--teal)"> Email
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px">
+                <input type="radio" name="responseMethod" value="phone" style="accent-color:var(--teal)"> Phone call
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px">
+                <input type="radio" name="responseMethod" value="either" style="accent-color:var(--teal)"> Either is fine
+              </label>
+            </div>
+          </div>
+
+          <button onclick="submitContact()" style="
+            width:100%;background:linear-gradient(135deg,var(--teal),var(--navy));
+            border:none;color:white;padding:16px;border-radius:10px;
+            font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;
+            cursor:pointer;box-shadow:0 4px 20px rgba(13,33,55,0.2);
+            transition:opacity 0.2s;
+          " onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
+            Send Message →
+          </button>
+        </div>
+
+        <!-- Sent view -->
+        <div id="sentScreen" style="display:none" class="sent-screen">
+          <div class="icon">✉️</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you, <strong id="sentName"></strong>! Our team will respond within 24 business hours via your preferred channel.</p>
+          <button onclick="resetContact()" style="
+            margin-top:24px;background:var(--teal);border:none;cursor:pointer;
+            padding:12px 28px;border-radius:8px;
+            font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:white;
+          ">Send Another Message</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP PLACEHOLDER -->
+<div style="background:var(--gray-100);height:320px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;border-top:1px solid var(--gray-200)">
+  <div style="font-size:48px">🗺️</div>
+  <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy)">1220 Meridian Blvd, Suite 400, San Francisco, CA 94107</div>
+  <div style="color:var(--gray-500);font-size:14px">Embedded Google Map would appear here</div>
+</div>
+
+<!-- FAQ -->
+<section style="padding:100px 40px;background:white">
+  <div class="container">
+    <div class="section-label reveal"><span class="badge">FAQ</span></div>
+    <h2 style="font-size:clamp(28px,4vw,44px);margin-bottom:48px" class="reveal">Frequently Asked Questions</h2>
+    <div style="max-width:760px" id="faqList">
+      <!-- FAQs injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <div class="container">
+    <h2>Skip the Wait — Book Online Now</h2>
+    <p>Schedule your appointment in minutes from anywhere, at any time.</p>
+    <a href="set_appointment.html" class="btn btn-gold" style="font-size:16px;padding:18px 44px">Book Appointment</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="navbar-logo"><div class="logo-icon">V</div><div><div class="logo-text-main">Veridia</div><div class="logo-text-sub">Diagnostics</div></div></a><p>Precision diagnostics that empower better health decisions. CLIA certified and ISO 15189 accredited since 2009.</p><div class="footer-phone">+1 (800) 837-4342</div></div>
+      <div><div class="footer-col-title">Pages</div><a class="footer-link" href="index.html">Home</a><a class="footer-link" href="about.html">About</a><a class="footer-link" href="services.html">Services</a><a class="footer-link" href="contact.html">Contact</a></div>
+      <div><div class="footer-col-title">Services</div><a class="footer-link" href="services.html">Blood Panels</a><a class="footer-link" href="services.html">Cardiac</a><a class="footer-link" href="services.html">Imaging</a><a class="footer-link" href="services.html">Genetics</a></div>
+      <div><div class="footer-col-title">Company</div><a class="footer-link" href="about.html">Privacy Policy</a><a class="footer-link" href="about.html">Terms of Service</a><a class="footer-link" href="about.html">Careers</a><a class="footer-link" href="contact.html">Press</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Veridia Diagnostics. All rights reserved.</span><span>Mon–Fri 7am–7pm · Sat 8am–4pm · Sun Closed</span></div>
+  </div>
+</footer>
+
+<style>
+.faq-item { border-bottom:1px solid var(--gray-200); }
+.faq-q {
+  width:100%;background:none;border:none;text-align:left;
+  padding:20px 0;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;
+  color:var(--navy);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.faq-q .arrow { font-size:18px;transition:transform 0.3s;flex-shrink:0; }
+.faq-q.open .arrow { transform:rotate(180deg); }
+.faq-a {
+  color:var(--gray-500);font-size:15px;line-height:1.75;
+  max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s;
+}
+.faq-a.open { max-height:200px;padding-bottom:20px; }
+</style>
+
+<script>
+// ─── CONTACT FORM ─────────────────────────────────────────────────────────────
+function showErr(id, show) {
+  const el = document.getElementById('err-'+id);
+  const inp = document.getElementById(id);
+  if (el) el.classList.toggle('show', show);
+  if (inp) inp.classList.toggle('error', show);
+}
+function clearErrors() {
+  document.querySelectorAll('.form-error').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.form-input').forEach(e => e.classList.remove('error'));
+}
+
+function submitContact() {
+  clearErrors();
+  let ok = true;
+  const name    = document.getElementById('cName').value.trim();
+  const email   = document.getElementById('cEmail').value.trim();
+  const subject = document.getElementById('cSubject').value;
+  const message = document.getElementById('cMessage').value.trim();
+
+  if (!name)    { showErr('cName', true); ok = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('cEmail', true); ok = false; }
+  if (!subject) { showErr('cSubject', true); ok = false; }
+  if (message.length < 20) { showErr('cMessage', true); ok = false; }
+  if (!ok) return;
+
+  document.getElementById('sentName').textContent = name;
+  document.getElementById('contactFormWrap').style.display = 'none';
+  document.getElementById('sentScreen').style.display = 'block';
+}
+
+function resetContact() {
+  clearErrors();
+  ['cName','cEmail','cSubject','cPhone','cMessage'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('sentScreen').style.display = 'none';
+  document.getElementById('contactFormWrap').style.display = 'block';
+}
+
+// ─── FAQ ACCORDION ────────────────────────────────────────────────────────────
+const faqs = [
+  { q:"How do I get my test results?", a:"Results are delivered digitally to your secure patient portal and email address. For most standard panels, results are available within 24 hours. Your specialist will also contact you directly for any findings requiring discussion." },
+  { q:"Do I need a doctor's referral?", a:"For most of our standard panels and wellness packages, no referral is required. You can self-refer and book directly online. Certain specialised tests (e.g., advanced genetic panels, biopsy analysis) may require a physician's referral." },
+  { q:"What should I do to prepare for my appointment?", a:"Preparation depends on the test. For fasting blood panels, avoid food for 8–12 hours. For imaging, you may be asked to wear comfortable clothing. We'll send you detailed preparation instructions after booking." },
+  { q:"How do I cancel or reschedule?", a:"You can cancel or reschedule up to 24 hours before your appointment with no charge. Contact us by phone or email, or reply to your confirmation email. Same-day cancellations may incur a small administrative fee." },
+  { q:"Is my health data kept private?", a:"Absolutely. We are fully HIPAA-compliant. Your data is encrypted, stored securely, and never shared without your explicit consent. We conduct regular third-party security audits." },
+  { q:"Do you offer home sample collection?", a:"Yes — for certain tests including blood draws and urine panels, we offer a home collection service in the Greater San Francisco Bay Area. Select 'Home Collection' when booking your appointment." },
+];
+
+(function buildFaqs() {
+  const list = document.getElementById('faqList');
+  faqs.forEach((f, i) => {
+    const item = document.createElement('div');
+    item.className = 'faq-item reveal';
+    item.innerHTML = `
+      <button class="faq-q" onclick="toggleFaq(${i})">
+        ${f.q} <span class="arrow">⌄</span>
+      </button>
+      <div class="faq-a" id="faq-a-${i}">${f.a}</div>
+    `;
+    list.appendChild(item);
+  });
+})();
+
+function toggleFaq(i) {
+  const btn = document.querySelectorAll('.faq-q')[i];
+  const ans = document.getElementById('faq-a-'+i);
+  const isOpen = btn.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-q').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  if (!isOpen) { btn.classList.add('open'); ans.classList.add('open'); }
+}
+</script>
+<script src="main.js"></script>
+</body>
+</html>

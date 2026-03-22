@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment – Veridia Diagnostics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="logo-icon">V</div>
+      <div><div class="logo-text-main">Veridia</div><div class="logo-text-sub">Diagnostics</div></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="set_appointment.html" class="nav-cta active">Book Appointment</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a><a href="set_appointment.html" class="mobile-cta">Book Appointment</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero" style="padding-bottom:60px">
+  <div class="container">
+    <span class="badge badge-gold fade-up">Schedule Now</span>
+    <h1 class="fade-up delay-1">Book Your Appointment</h1>
+    <p class="fade-up delay-2" style="max-width:480px">Complete the form below in 4 quick steps. No phone calls, no paperwork.</p>
+  </div>
+</section>
+
+<!-- APPOINTMENT BODY -->
+<div class="appt-page">
+  <div class="appt-body">
+
+    <!-- STEPPER -->
+    <div class="stepper" id="stepper">
+      <div class="step-item">
+        <div class="step-circle active" id="sc1">1</div>
+        <div class="step-label active" id="sl1">Personal Info</div>
+      </div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-item">
+        <div class="step-circle" id="sc2">2</div>
+        <div class="step-label" id="sl2">Service</div>
+      </div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-item">
+        <div class="step-circle" id="sc3">3</div>
+        <div class="step-label" id="sl3">Date &amp; Time</div>
+      </div>
+      <div class="step-line" id="line3"></div>
+      <div class="step-item">
+        <div class="step-circle" id="sc4">4</div>
+        <div class="step-label" id="sl4">Confirm</div>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card" id="formCard">
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <h2>Personal Information</h2>
+        <p class="form-sub">Please provide your details so we can set up your patient profile.</p>
+
+        <div class="form-row">
+          <div>
+            <label class="form-label" for="firstName">First Name *</label>
+            <input class="form-input" id="firstName" type="text" placeholder="Jane" autocomplete="given-name">
+            <div class="form-error" id="err-firstName">First name is required.</div>
+          </div>
+          <div>
+            <label class="form-label" for="lastName">Last Name *</label>
+            <input class="form-input" id="lastName" type="text" placeholder="Doe" autocomplete="family-name">
+            <div class="form-error" id="err-lastName">Last name is required.</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="form-label" for="email">Email Address *</label>
+            <input class="form-input" id="email" type="email" placeholder="jane@example.com" autocomplete="email">
+            <div class="form-error" id="err-email">A valid email address is required.</div>
+          </div>
+          <div>
+            <label class="form-label" for="phone">Phone Number *</label>
+            <input class="form-input" id="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel">
+            <div class="form-error" id="err-phone">A valid phone number is required.</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="form-label" for="dob">Date of Birth *</label>
+            <input class="form-input" id="dob" type="date" autocomplete="bday">
+            <div class="form-error" id="err-dob">Date of birth is required.</div>
+          </div>
+          <div>
+            <label class="form-label" for="insurance">Insurance Provider <span style="font-weight:400;color:var(--gray-500)">(optional)</span></label>
+            <input class="form-input" id="insurance" type="text" placeholder="e.g. Blue Cross, Aetna">
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <div></div>
+          <button class="btn-next" onclick="goNext(1)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" style="display:none">
+        <h2>Select Service &amp; Doctor</h2>
+        <p class="form-sub">Choose the diagnostic service and your preferred specialist.</p>
+
+        <div class="form-group">
+          <label class="form-label">Diagnostic Service *</label>
+          <div class="service-picker" id="servicePicker">
+            <div class="service-pick-item" data-service="Blood &amp; Metabolic Panel" onclick="pickService(this)">
+              <span class="spi-icon">🩸</span>
+              <div><div class="spi-name">Blood &amp; Metabolic Panel</div><div class="spi-time">Results in 24 hrs</div></div>
+            </div>
+            <div class="service-pick-item" data-service="Cardiac Diagnostics" onclick="pickService(this)">
+              <span class="spi-icon">🫀</span>
+              <div><div class="spi-name">Cardiac Diagnostics</div><div class="spi-time">Results same day</div></div>
+            </div>
+            <div class="service-pick-item" data-service="Genetic &amp; Genomic Testing" onclick="pickService(this)">
+              <span class="spi-icon">🧬</span>
+              <div><div class="spi-name">Genetic &amp; Genomic Testing</div><div class="spi-time">Results in 7–10 days</div></div>
+            </div>
+            <div class="service-pick-item" data-service="Advanced Imaging" onclick="pickService(this)">
+              <span class="spi-icon">🩻</span>
+              <div><div class="spi-name">Advanced Imaging</div><div class="spi-time">Results in 48 hrs</div></div>
+            </div>
+            <div class="service-pick-item" data-service="Microbiology &amp; Pathology" onclick="pickService(this)">
+              <span class="spi-icon">🦠</span>
+              <div><div class="spi-name">Microbiology &amp; Pathology</div><div class="spi-time">Results in 3–5 days</div></div>
+            </div>
+            <div class="service-pick-item" data-service="Preventive Wellness" onclick="pickService(this)">
+              <span class="spi-icon">🏃</span>
+              <div><div class="spi-name">Preventive Wellness</div><div class="spi-time">Results in 24 hrs</div></div>
+            </div>
+          </div>
+          <div class="form-error" id="err-service">Please select a service.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="doctor">Select Doctor *</label>
+          <select class="form-input" id="doctor" style="appearance:none;cursor:pointer;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230d2137' fill='none' stroke-width='2'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px">
+            <option value="">Choose a specialist...</option>
+            <option>Dr. Priya Nambiar (Pathology)</option>
+            <option>Dr. Marcus Chen (Radiology)</option>
+            <option>Dr. Leila Hassan (Cardiology)</option>
+            <option>Dr. Samuel Okonkwo (Genetics)</option>
+            <option>Dr. Anika Patel (General Medicine)</option>
+            <option>Dr. Raj Mehta (Endocrinology)</option>
+          </select>
+          <div class="form-error" id="err-doctor">Please select a doctor.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="notes">Additional Notes <span style="font-weight:400;color:var(--gray-500)">(optional)</span></label>
+          <textarea class="form-input" id="notes" rows="4" placeholder="Any symptoms, concerns, or special requests..." style="resize:vertical"></textarea>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack(2)">← Back</button>
+          <button class="btn-next" onclick="goNext(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="step3" style="display:none">
+        <h2>Choose Date &amp; Time</h2>
+        <p class="form-sub">We're open Monday–Saturday. Sundays are closed.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="apptDate">Preferred Date *</label>
+          <input class="form-input" id="apptDate" type="date" style="max-width:280px" oninput="onDateChange()">
+          <div class="form-error" id="err-apptDate">Please select a valid date (Mon–Sat only).</div>
+          <div id="dateDisplay" style="margin-top:8px;color:var(--teal);font-size:14px;font-weight:600;display:none"></div>
+        </div>
+
+        <div class="form-group" id="timeSlotsGroup" style="display:none">
+          <label class="form-label">Available Time Slots *</label>
+          <div class="time-slots" id="timeSlots">
+            <div class="time-slot" data-time="8:00 AM" onclick="pickTime(this)">8:00 AM</div>
+            <div class="time-slot" data-time="9:00 AM" onclick="pickTime(this)">9:00 AM</div>
+            <div class="time-slot" data-time="10:00 AM" onclick="pickTime(this)">10:00 AM</div>
+            <div class="time-slot" data-time="11:00 AM" onclick="pickTime(this)">11:00 AM</div>
+            <div class="time-slot" data-time="1:00 PM" onclick="pickTime(this)">1:00 PM</div>
+            <div class="time-slot" data-time="2:00 PM" onclick="pickTime(this)">2:00 PM</div>
+            <div class="time-slot" data-time="3:00 PM" onclick="pickTime(this)">3:00 PM</div>
+            <div class="time-slot" data-time="4:00 PM" onclick="pickTime(this)">4:00 PM</div>
+            <div class="time-slot" data-time="5:00 PM" onclick="pickTime(this)">5:00 PM</div>
+          </div>
+          <div class="form-error" id="err-time">Please select a time slot.</div>
+        </div>
+
+        <div id="summaryBox" class="summary-box" style="display:none">
+          <div class="sum-title">📋 Appointment Summary</div>
+          <div class="sum-row" id="summaryContent"></div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack(3)">← Back</button>
+          <button class="btn-next" onclick="goNext(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div id="step4" style="display:none">
+        <h2>Review &amp; Confirm</h2>
+        <p class="form-sub">Please review your details and confirm your appointment.</p>
+
+        <div class="review-box">
+          <div class="review-grid" id="reviewGrid">
+            <!-- filled by JS -->
+          </div>
+          <div id="reviewNotes" style="display:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--gray-300)">
+            <div class="review-field-label">Notes</div>
+            <div class="review-field-val" id="reviewNotesVal"></div>
+          </div>
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" id="terms">
+          <label for="terms">I confirm that the information above is accurate and I agree to Veridia Diagnostics' <a href="about.html">Terms of Service</a> and <a href="about.html">Privacy Policy</a>. I understand that a confirmation email will be sent to me.</label>
+        </div>
+        <div class="form-error" id="err-terms">You must agree to the terms to continue.</div>
+
+        <div class="form-nav">
+          <button class="btn-back" onclick="goBack(4)">← Back</button>
+          <button class="btn-submit" onclick="submitAppt()">Confirm Appointment ✓</button>
+        </div>
+      </div>
+
+      <!-- CONFIRMATION SCREEN -->
+      <div id="stepConfirm" style="display:none">
+        <div class="confirm-screen">
+          <div class="confirm-icon">✓</div>
+          <h2>Appointment Confirmed!</h2>
+          <p id="confirmMessage">Your appointment has been scheduled. A confirmation email will be sent to you.</p>
+          <div class="confirm-details">
+            <div class="review-grid" id="confirmGrid"></div>
+          </div>
+          <div style="background:rgba(15,113,115,0.08);border:1px solid rgba(15,113,115,0.2);border-radius:10px;padding:14px 20px;margin-bottom:28px;text-align:left">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-500);margin-bottom:4px">Confirmation Code</div>
+            <div style="font-size:22px;font-weight:700;color:var(--teal);font-family:'Playfair Display',serif" id="confirmCode"></div>
+          </div>
+          <div class="confirm-actions">
+            <button class="btn btn-outline-teal" onclick="resetForm()">Book Another</button>
+            <a href="index.html" class="btn btn-primary">Back to Home</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /form-card -->
+  </div><!-- /appt-body -->
+</div><!-- /appt-page -->
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const state = {
+  firstName:'', lastName:'', email:'', phone:'', dob:'', insurance:'',
+  service:'', doctor:'', notes:'', date:'', time:'', terms:false
+};
+let currentStep = 1;
+
+// ─── STEPPER ─────────────────────────────────────────────────────────────────
+function updateStepper(step) {
+  for (let i = 1; i <= 4; i++) {
+    const circle = document.getElementById('sc'+i);
+    const label  = document.getElementById('sl'+i);
+    circle.classList.remove('active','done');
+    label.classList.remove('active');
+    if (i < step)  { circle.classList.add('done'); circle.textContent = '✓'; }
+    if (i === step) { circle.classList.add('active'); circle.textContent = i; }
+    if (i > step)  { circle.textContent = i; }
+    if (i === step) label.classList.add('active');
+    if (i < 4) {
+      const line = document.getElementById('line'+i);
+      line.classList.toggle('done', i < step);
+    }
+  }
+}
+
+function showStep(n) {
+  [1,2,3,4,'Confirm'].forEach(s => {
+    const el = document.getElementById('step'+s);
+    if (el) el.style.display = 'none';
+  });
+  document.getElementById('step'+n).style.display = 'block';
+  updateStepper(typeof n === 'number' ? n : 4);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── VALIDATION ──────────────────────────────────────────────────────────────
+function showErr(id, show) {
+  const el = document.getElementById('err-'+id);
+  const inp = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle('show', show);
+  if (inp) inp.classList.toggle('error', show);
+}
+function clearErrors() {
+  document.querySelectorAll('.form-error').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.form-input').forEach(e => e.classList.remove('error'));
+}
+
+function validateStep(step) {
+  clearErrors();
+  let ok = true;
+  if (step === 1) {
+    state.firstName = document.getElementById('firstName').value.trim();
+    state.lastName  = document.getElementById('lastName').value.trim();
+    state.email     = document.getElementById('email').value.trim();
+    state.phone     = document.getElementById('phone').value.trim();
+    state.dob       = document.getElementById('dob').value;
+    state.insurance = document.getElementById('insurance').value.trim();
+    if (!state.firstName)  { showErr('firstName', true); ok = false; }
+    if (!state.lastName)   { showErr('lastName',  true); ok = false; }
+    if (!state.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)) { showErr('email', true); ok = false; }
+    if (!state.phone || state.phone.replace(/\D/g,'').length < 10) { showErr('phone', true); ok = false; }
+    if (!state.dob)        { showErr('dob', true); ok = false; }
+  }
+  if (step === 2) {
+    state.doctor = document.getElementById('doctor').value;
+    state.notes  = document.getElementById('notes').value.trim();
+    if (!state.service)  { showErr('service', true); ok = false; }
+    if (!state.doctor)   { showErr('doctor',  true); ok = false; }
+  }
+  if (step === 3) {
+    if (!state.date) { showErr('apptDate', true); ok = false; }
+    if (!state.time) { showErr('time', true); ok = false; }
+  }
+  if (step === 4) {
+    state.terms = document.getElementById('terms').checked;
+    if (!state.terms) { showErr('terms', true); ok = false; }
+  }
+  return ok;
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function goNext(step) {
+  if (!validateStep(step)) return;
+  currentStep = step + 1;
+  if (currentStep === 4) buildReview();
+  showStep(currentStep);
+}
+function goBack(step) {
+  currentStep = step - 1;
+  showStep(currentStep);
+}
+
+// ─── SERVICE PICKER ──────────────────────────────────────────────────────────
+function pickService(el) {
+  document.querySelectorAll('.service-pick-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+  state.service = el.dataset.service;
+  showErr('service', false);
+}
+
+// ─── TIME SLOT PICKER ─────────────────────────────────────────────────────────
+function pickTime(el) {
+  document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+  state.time = el.dataset.time;
+  showErr('time', false);
+  updateSummary();
+}
+
+// ─── DATE CHANGE ─────────────────────────────────────────────────────────────
+function onDateChange() {
+  const val = document.getElementById('apptDate').value;
+  const errEl = document.getElementById('err-apptDate');
+  const display = document.getElementById('dateDisplay');
+  const slotsGroup = document.getElementById('timeSlotsGroup');
+  // Reset time
+  state.time = '';
+  document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+
+  if (!val) { slotsGroup.style.display='none'; display.style.display='none'; return; }
+
+  const d = new Date(val + 'T00:00:00');
+  if (d.getDay() === 0) {
+    errEl.textContent = 'Sundays are closed. Please pick Monday–Saturday.';
+    errEl.classList.add('show');
+    document.getElementById('apptDate').classList.add('error');
+    slotsGroup.style.display='none'; display.style.display='none';
+    state.date = '';
+    return;
+  }
+  errEl.classList.remove('show');
+  document.getElementById('apptDate').classList.remove('error');
+  state.date = val;
+  display.textContent = '📅 ' + formatDate(val);
+  display.style.display = 'block';
+  slotsGroup.style.display = 'block';
+  document.getElementById('summaryBox').style.display = 'none';
+}
+
+function formatDate(str) {
+  if (!str) return '';
+  const d = new Date(str + 'T00:00:00');
+  return d.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+}
+
+function updateSummary() {
+  if (!state.date || !state.time) return;
+  const box = document.getElementById('summaryBox');
+  box.style.display = 'block';
+  document.getElementById('summaryContent').innerHTML =
+    `<strong>Service:</strong> ${state.service}<br>
+     <strong>Doctor:</strong> ${state.doctor}<br>
+     <strong>Date:</strong> ${formatDate(state.date)}<br>
+     <strong>Time:</strong> ${state.time}`;
+}
+
+// ─── REVIEW ──────────────────────────────────────────────────────────────────
+function buildReview() {
+  const fields = [
+    ['Full Name',      `${state.firstName} ${state.lastName}`],
+    ['Email',          state.email],
+    ['Phone',          state.phone],
+    ['Date of Birth',  formatDate(state.dob)],
+    ['Service',        state.service],
+    ['Doctor',         state.doctor],
+    ['Date',           formatDate(state.date)],
+    ['Time',           state.time],
+    ['Insurance',      state.insurance || 'Not provided'],
+  ];
+  const grid = document.getElementById('reviewGrid');
+  grid.innerHTML = fields.map(([k,v]) =>
+    `<div><div class="review-field-label">${k}</div><div class="review-field-val">${v}</div></div>`
+  ).join('');
+  const notesWrap = document.getElementById('reviewNotes');
+  if (state.notes) {
+    notesWrap.style.display = 'block';
+    document.getElementById('reviewNotesVal').textContent = state.notes;
+  } else {
+    notesWrap.style.display = 'none';
+  }
+}
+
+// ─── SUBMIT ──────────────────────────────────────────────────────────────────
+function submitAppt() {
+  if (!validateStep(4)) return;
+  // Generate confirmation code
+  const code = 'VD-' + Math.random().toString(36).substring(2,8).toUpperCase();
+  document.getElementById('confirmCode').textContent = code;
+  document.getElementById('confirmMessage').innerHTML =
+    `Thank you, <strong>${state.firstName}</strong>! A confirmation email will be sent to <strong>${state.email}</strong>.`;
+  // Build confirm grid
+  const fields = [
+    ['Service', state.service],
+    ['Doctor',  state.doctor],
+    ['Date',    formatDate(state.date)],
+    ['Time',    state.time],
+  ];
+  document.getElementById('confirmGrid').innerHTML = fields.map(([k,v]) =>
+    `<div><div class="review-field-label">${k}</div><div class="review-field-val">${v}</div></div>`
+  ).join('');
+  // Hide stepper on confirm
+  document.getElementById('stepper').style.display = 'none';
+  showStep('Confirm');
+}
+
+// ─── RESET ───────────────────────────────────────────────────────────────────
+function resetForm() {
+  Object.keys(state).forEach(k => state[k] = typeof state[k] === 'boolean' ? false : '');
+  document.querySelectorAll('.form-input').forEach(el => {
+    if (el.type === 'checkbox') el.checked = false;
+    else el.value = '';
+  });
+  document.querySelectorAll('.service-pick-item').forEach(i => i.classList.remove('selected'));
+  document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+  document.getElementById('timeSlotsGroup').style.display = 'none';
+  document.getElementById('summaryBox').style.display = 'none';
+  document.getElementById('dateDisplay').style.display = 'none';
+  document.getElementById('stepper').style.display = 'flex';
+  clearErrors();
+  currentStep = 1;
+  showStep(1);
+}
+
+// ─── SET DATE MIN ─────────────────────────────────────────────────────────────
+(function(){
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('apptDate').min = today;
+  document.getElementById('dob').max = today;
+})();
+</script>
+
+<script src="main.js"></script>
+</body>
+</html>
